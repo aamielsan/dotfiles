@@ -326,7 +326,7 @@ These live outside the repo on purpose. Each tool creates and owns its own:
 | The `Notification`, `PostToolUse`, `SessionStart`, `Stop` and `UserPromptSubmit` hooks in `~/.claude/settings.json` | `workmux setup --hooks`: Claude Code's state shown in tmux window names |
 | `~/.local/share/nvim/` | Neovim: plugins, Mason servers, Tree-sitter parsers |
 | `~/.cache/feed/` | feed: the past week's items with their TL;DRs, the cards you've seen, the article being read |
-| `~/.cache/nvim/kotlin-lsp/` | Kotlin LSP: about 2 GB of indexes per Gradle build opened, in each checkout, under `workspaces/`, plus logs under `system/log/`. Nothing removes them; delete `workspaces/` now and then (safe) |
+| `~/.cache/nvim/kotlin-lsp/` | Kotlin LSP: one `<hash>/` folder per Gradle build opened, in each checkout (one server owns a folder, so checkouts open side by side), with about 2 GB of indexes under `workspaces/` and logs under `system/log/`. Nothing removes them; delete the folders now and then (safe) |
 | `~/.local/share/mise/`, `~/.local/state/mise/` | mise: installed tools and bootstrap state |
 | `~/Library/LaunchAgents/dev.mise.*.plist` | mise bootstrap, from the LaunchAgents in the config |
 | `~/.config/karabiner/karabiner.json` | Karabiner: which rules are enabled |
