@@ -162,6 +162,16 @@ checksum = "sha256:e358121f0d96a41103499d878184e493cc5ab10956f98e835089b9de0ac2d
 url = "https://github.com/open-policy-agent/opa/releases/download/v1.21.2/opa_darwin_arm64_static"
 url_api = "https://api.github.com/repos/open-policy-agent/opa/releases/assets/633955568"
 
+[[tools.opencode]]
+version = "2.4.5"
+backend = "aqua:anomalyco/opencode"
+specifiers = ["latest"]
+
+[tools.opencode."platforms.macos-arm64"]
+checksum = "sha256:97077ee772f5ec5f6a5ab9c8365b1022c3fe83368f4aec83d38eb544dfb3400e"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/834488957"
+
 [[tools.python]]
 version = "3.15.0"
 backend = "core:python"

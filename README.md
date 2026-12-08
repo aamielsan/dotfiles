@@ -54,6 +54,14 @@ disagree, the config wins and this file gets fixed.
 - Work laptop:
   - run `raicode` to sign in, then `raicode manage fix-certs` and open a new
     terminal;
+  - create raicode's OpenCode profile (the gateway recommends no OpenCode
+    models, so pin them; `opencode` launches it):
+    ```sh
+    raicode manage config copy default opencode
+    raicode manage config set client opencode --profile opencode
+    raicode manage config set model anthropic/claude-sonnet-5-5 --profile opencode
+    raicode manage config set fast-model anthropic/claude-haiku-5-5 --profile opencode
+    ```
   - copy the `~/.aws/config.<set>` files from the old machine;
   - log the GitHub CLI in to DNB's GitHub, which the fork sync uses:
     `gh auth login --hostname dnb.ghe.com`;
@@ -199,6 +207,11 @@ windows. Each worktree gets its own Kotlin LSP indexes (see
   Claude Code with Homebrew, hence mise). Two skills in `home/.claude/skills/`
   look after this setup: `/marie-kondo` declutters it, and `/glow-up` finds and
   tries a few improvements your own usage points to; both work from evidence.
+- **OpenCode:** installed by mise. At work, `opencode` launches it through raicode's
+  `opencode` profile, so it uses the same AI gateway (see the
+  [manual step](#manual-steps) that creates the profile). raicode only starts
+  the interactive UI, so `opencode run …` and other subcommands need
+  `command opencode`, which skips the gateway.
 
 ### Reading
 
@@ -267,6 +280,7 @@ plugin ignores Docker contexts and otherwise fails to connect.
   right, e.g. `aws:banking`; then `awsso` signs in with that set's `sit`
   profile), `gru` (fetch upstream and rebase onto its `master`, or `main` if it has
   no `master`; flags such as `-i` go to the rebase), `wmpr`/`wmpru`, and Go helpers (`goreport`, `buildgo`);
+- an `opencode` alias that opens OpenCode through raicode;
 - the work git identity and SSH hosts;
 - `FEED_CLAUDE=raicode`, so `feed`'s TL;DRs go through DNB's AI gateway
   (openai.com is blocked by the company proxy, so that feed stays empty);
@@ -315,7 +329,7 @@ These live outside the repo on purpose. Each tool creates and owns its own:
 
 | Path | Written by |
 |---|---|
-| `~/.zshenv`, `~/.raicode/` | `raicode manage fix-certs` (Zscaler certificate, work laptop only) |
+| `~/.zshenv`, `~/.raicode/` | `raicode manage fix-certs` (Zscaler certificate, work laptop only); `~/.raicode/profiles/` also holds the `opencode` profile behind the `opencode` alias |
 | `~/.aws/config.<set>` | Me: one AWS config per account set, with account IDs, so not in this repo (work laptop only) |
 | `~/.colima/` | Colima: the VM and its settings |
 | `~/.docker/config.json` | Docker: registry credentials |
