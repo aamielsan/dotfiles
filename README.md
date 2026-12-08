@@ -265,8 +265,8 @@ plugin ignores Docker contexts and otherwise fails to connect.
 - `home/.aliases.work`: AWS account sets (`bankingconf`, `nmbconf`, … point the
   shell's AWS CLI at `~/.aws/config.<set>`, and the prompt shows the set on the
   right, e.g. `aws:banking`; then `awsso` signs in with that set's `sit`
-  profile), `gru` (fetch upstream and rebase onto its `master`; flags such as
-  `-i` go to the rebase), `wmpr`/`wmpru`, and Go helpers (`goreport`, `buildgo`);
+  profile), `gru` (fetch upstream and rebase onto its `master`, or `main` if it has
+  no `master`; flags such as `-i` go to the rebase), `wmpr`/`wmpru`, and Go helpers (`goreport`, `buildgo`);
 - the work git identity and SSH hosts;
 - `FEED_CLAUDE=raicode`, so `feed`'s TL;DRs go through DNB's AI gateway
   (openai.com is blocked by the company proxy, so that feed stays empty);
