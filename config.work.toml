@@ -7,6 +7,9 @@ aws-cli = "latest"
 [env]
 FEED_CLAUDE = "raicode" # feed's TL;DRs go through DNB's AI gateway
 
+[bootstrap.packages]
+"brew-cask:microsoft-teams" = { adopt = true }
+
 [bootstrap.directories]
 "~/workspace/dnb" = {} # repos here use the work git identity
 

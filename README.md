@@ -261,7 +261,7 @@ plugin ignores Docker contexts and otherwise fails to connect.
 
 `config.work.toml` adds, on top of everything above:
 
-- the AWS CLI and CDK, and `~/workspace/dnb/`;
+- the AWS CLI and CDK, Microsoft Teams, and `~/workspace/dnb/`;
 - `home/.aliases.work`: AWS account sets (`bankingconf`, `nmbconf`, … point the
   shell's AWS CLI at `~/.aws/config.<set>`, and the prompt shows the set on the
   right, e.g. `aws:banking`; then `awsso` signs in with that set's `sit`
